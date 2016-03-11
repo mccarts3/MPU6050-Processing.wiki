@@ -1,0 +1,1 @@
+The MPU6050 is an accelerometer/gyroscope with an additional temperature sensor.  
