@@ -11,3 +11,6 @@ The Arduino program will convert the raw values from the MPU6050 of the orientat
 
 
 [Click here to watch a demo of Arduino MPU6050 in Processing](https://www.youtube.com/watch?v=tQY_auOqeK0)
+
+
+Also in the Arduino program, the inputs of three different push buttons will change the color of the paint/drawing tool in Processing.  The current color will be indicated by three different colored LEDs, specifically red, yellow, and green since those are the color LEDs I have.  I can also try to include a button that will enable/disable the drawing tool in Processing, which should allow the user to make complicated, multi-colored drawings in Processing based off the changing orientation of the MPU6050.  
