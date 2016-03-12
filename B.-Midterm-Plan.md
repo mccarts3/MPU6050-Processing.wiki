@@ -7,7 +7,7 @@ My end goal of this project is to create a processing sketch in which you can dr
 The Arduino program will convert the raw values from the MPU6050 of the orientation in the X, Y, and Z planes into readable and usable Euler values.  I can then use those values and integrate them into Processing to simply draw brushstrokes based off of the difference between the X and Y coordinates and the origin of the sketch.  The 3rd Z dimension orientation will not be necessary for the 2D Processing sketch.  
 
 
-![](http://imgur.com/PcLK7bS)]
+![](http://imgur.com/PcLK7bS)
 
 
 [Click here to watch a demo of Arduino MPU6050 in Processing](https://www.youtube.com/watch?v=tQY_auOqeK0)
