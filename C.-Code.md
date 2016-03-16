@@ -48,3 +48,34 @@ Now that I had the orientation in degree values I could understand, my work and 
             digitalWrite(moving, LOW);
             digitalWrite(level, LOW);
           }
+
+count started at 0, and went up to calibrateCount which was arbitrarily chosen to last until the device was calibrated, in my case 1250.  During this calibration, the LEDs would all flash at a given interval.  Once count reached calibrateCount, the reference orientation values were set, and setRef was made true so that they would not be set again.  Also, all the LEDs were then turned off.  From now on, only the final if-elseif-else statement was executed.  The first measured the acceleration (noted later) to see if the device was moving/shaking.  If so, the yellow LED would be lit.  Next, the current Z-orientation was compared to the reference value to see if they were larger than an arbitrarily chosen error value.  If so, the red LED was lit to indicate tilt.  If none of the above were true, the green LED indicated the device was level.  The X-Y orientations were not used because a tilt around the center axis would change those values despite remaining level on the table.  The Z-orientation would only change if tilted forward or backward, which is what I wanted to measure.
+
+The acceleration values were somewhat simple because they were unreliable and I didn't want to do too much with them.  I measured the current acceleration, compared it to the previous acceleration, and if the difference between the two was larger than an allowed error, it meant the device was moving.  Despite remaining still, the acceleration values could be in the thousands, which is why I attempted to measure the difference.  This worked out well, and the yellow LED by the end of my project would stay lit if the device was on a continuously shaky service.  The code for the acceleration values are below.
+
+    mpu.dmpGetQuaternion(&q, fifoBuffer);
+            mpu.dmpGetAccel(&aa, fifoBuffer);
+            mpu.dmpGetGravity(&gravity, &q);
+            mpu.dmpGetLinearAccel(&aaReal, &aa, &gravity);
+
+        // Set acceleration values here
+        accelX = aaReal.x;
+        accelY = aaReal.y;
+        accelZ = aaReal.z;
+        dx = abs(accelX) - abs(tempx);
+        dy = abs(accelY) - abs(tempy);
+        dz = abs(accelZ) - abs(tempz);
+        
+        dx = (dx/10);               
+        int modx = dx%10;
+        dx = dx-modx;
+        dy = (dy/10);
+        int mody = dy%10;
+        dy = dy-mody;
+        dz = (dz/10);
+        int modz = dz%10;
+        dz = dz-modz;
+    
+        tempx = accelX;
+        tempy = accelY;
+        tempz = accelZ;
