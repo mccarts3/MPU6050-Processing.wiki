@@ -6,9 +6,9 @@ Here, I gathered the sensor data, established the outputs, and worked with the s
     
     // display Euler angles in degrees
     mpu.dmpGetQuaternion(&q, fifoBuffer);
-            mpu.dmpGetEuler(euler, &q);
-            int xDeg = euler[0] * 180/M_PI;
-            int yDeg = euler[1] * 180/M_PI;
-            int zDeg = euler[2] * 180/M_PI;    
+    mpu.dmpGetEuler(euler, &q);
+    int xDeg = euler[0] * 180/M_PI;
+    int yDeg = euler[1] * 180/M_PI;
+    int zDeg = euler[2] * 180/M_PI;    
 
 Now that I had the orientation in degree values I could understand, my work and debugging became much simpler.
