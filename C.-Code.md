@@ -11,4 +11,40 @@ Here, I gathered the sensor data, established the outputs, and worked with the s
     int yDeg = euler[1] * 180/M_PI;
     int zDeg = euler[2] * 180/M_PI;    
 
-Now that I had the orientation in degree values I could understand, my work and debugging became much simpler.
+Now that I had the orientation in degree values I could understand, my work and debugging became much simpler.  These values were not stable though, so I had to initiate a calibration period using the code below.
+
+
+        if(count < calibrateCount) {
+          count++;
+          if(count%100 < 50) {
+            digitalWrite(tilted, HIGH);
+            digitalWrite(moving, HIGH);
+            digitalWrite(level, HIGH);
+          } else {
+            digitalWrite(tilted, LOW);
+            digitalWrite(moving, LOW);
+            digitalWrite(level, LOW);
+          }
+        } else if (!setRef) {
+          // Play a speaker tone when calibrated for feedback?
+          refX = xDeg;
+          refY = yDeg;
+          refZ = zDeg;
+          digitalWrite(tilted, LOW);
+          digitalWrite(moving, LOW);
+          digitalWrite(level, LOW); 
+          setRef = true;       
+        } else {
+          if(abs(dx) > 20 || abs(dy) > 20 || abs(dz) > 20) {
+            digitalWrite(tilted, LOW);
+            digitalWrite(moving, HIGH);
+            digitalWrite(level, LOW);
+          } else if(abs(abs(zDeg)-abs(refZ)) < 8) {       //abs(abs(xDeg)-abs(refX)) < 8 && 
+            digitalWrite(tilted, LOW);
+            digitalWrite(moving, LOW);
+            digitalWrite(level, HIGH);
+          } else {
+            digitalWrite(tilted, HIGH);
+            digitalWrite(moving, LOW);
+            digitalWrite(level, LOW);
+          }
