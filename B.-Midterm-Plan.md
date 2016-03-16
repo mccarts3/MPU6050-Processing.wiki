@@ -1,16 +1,11 @@
-My end goal of this project is to create a processing sketch in which you can draw based off the movement of the MPU6050 accelerometer/gyroscope sensor.  The rotating of the sensor in a person's hand will cause the cursor to move in the sketch and draw a picture, and different colors should be implemented.  These different colors will be decided by push buttons on the breadboard, and will then be indicated by red, yellow, and green LEDs outputted through the Arduino.
-
+My end goal of this project is to create an electronic version of the common construction tool called a level tool.  The rotating of the MPU6050 on a surface will cause different LEDs to light up according to orientation and movement.  A green LED will indicate the surface is level, the yellow LED will indicate the device is moving or unstable, and a RED will indicate a tilt or unlevel surface.  Online, I have discovered most instances of this device is not electronic.  A cheap, electronic tool like this with extra capabilities could be widely used by the construction industry or just in home use.
 
 ![An example of a level tool](http://www.johnsonlevel.com/files/SalesRepPortal/9524.jpg)
 
-
-The Arduino program will convert the raw values from the MPU6050 of the orientation in the X, Y, and Z planes into readable and usable Euler values.  I can then use those values and integrate them into Processing to simply draw brushstrokes based off of the difference between the X and Y coordinates and the origin of the sketch.  The 3rd Z dimension orientation will not be necessary for the 2D Processing sketch.  
-
+There are several steps to accomplish this task.  The Arduino program will convert the raw values from the MPU6050 of the orientation in the X, Y, and Z planes into readable and usable Euler values.  I can then use those values and compare them to a reference, level orientation to determine if the sensor is currently on a level surface or not.  Below is an example of how the sensor and its orientation works in a Processing sketch.  You can see there how responsive the device is and how the different orientations work.  
 
 ![](http://i.imgur.com/PcLK7bS.png)
 
-
 [Click here to watch a demo of Arduino MPU6050 in Processing](https://www.youtube.com/watch?v=tQY_auOqeK0)
 
-
-Also in the Arduino program, the inputs of three different push buttons will change the color of the paint/drawing tool in Processing.  The current color will be indicated by three different colored LEDs, specifically red, yellow, and green since those are the color LEDs I have.  I can also try to include a button that will enable/disable the drawing tool in Processing, which should allow the user to make complicated, multi-colored drawings in Processing based off the changing orientation of the MPU6050.  
+The next step after getting this data and comparing them to reference values I set is to output the data to the user so that it is easy to understand.  As said before, the green, yellow, and red LEDs will provide an immediate response that users will be able to respond to easily.  If the red LED is lit, the user will know to adjust the surface until it is level.  If the green LED is lit, the user knows the surface is perfectly level and no further work is done. Yellow LEDs will tell the user that the surface is unstable and/or moving. These basic necessities are all that drives a level sensor and is necessary to be useful tool in real-world use.
