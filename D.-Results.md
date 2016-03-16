@@ -3,4 +3,5 @@ By the end of my midterm project, I accomplished what I set out to do with the M
 
 ![](http://i.imgur.com/LsAh4Dm.png)
 
-asdf
+
+From the video, we can see that it takes about 10 seconds to calibrate, during which the red, yellow, and green LEDs flash periodically.  Once the calibration is done, the reference values for the orientation are set, and the green LED shows that the sensor is level to those reference values.  Any tilt forward or backward from that position will result in the red LED to shine instead of the green to indicate that the sensor is no longer level.  Shaking the sensor and simulating an unstable/moving surface will result in the yellow LED to output, meaning the reading is unreliable and should be placed on a different, stable surface.
